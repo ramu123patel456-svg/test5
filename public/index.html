@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RXP Code Studio</title><link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark">R</span><span>RXP <b>CODE STUDIO</b></span></div>
+    <div class="top-actions">
+      <button id="newFileBtn" title="Create file">＋ File</button>
+      <button id="newFolderBtn" title="Create folder">＋ Folder</button>
+      <button id="saveBtn" class="primary">Save <kbd>Ctrl S</kbd></button>
+      <button id="runBtn" class="run">▶ Run</button>
+      <button id="runPhpBtn" class="php">🐘 Run PHP</button>
+    </div>
+  </header>
+  <main class="layout">
+    <aside class="activity"><div class="activity-icon active" title="Explorer">▤</div><div class="activity-icon" title="Search">⌕</div><div class="activity-spacer"></div><div class="activity-icon" title="Settings">⚙</div></aside>
+    <aside class="sidebar">
+      <div class="side-heading"><span>EXPLORER</span><div><button id="refreshBtn" title="Refresh">⟳</button><button id="collapseBtn" title="Collapse all">⌄</button></div></div>
+      <div class="workspace-label">▾ WORKSPACE</div>
+      <div id="fileTree" class="file-tree"></div>
+      <div class="side-footer">LOCAL WORKSPACE · ./workspace</div>
+    </aside>
+    <section class="workbench">
+      <div id="tabs" class="tabs"><div class="empty-tab">Welcome</div></div>
+      <div class="editor-area">
+        <div id="welcome" class="welcome">
+          <div class="welcome-logo">R</div><h1>RXP Code Studio</h1><p>Your lightweight local development workspace.</p>
+          <div class="welcome-actions"><button id="welcomeNewFile">＋ Create New File</button><button id="welcomeOpenFolder">▣ Open Workspace Folder</button></div>
+          <div class="welcome-note">Create a file from Explorer to start coding.</div>
+        </div>
+        <div id="editor"></div>
+      </div>
+      <section class="bottom-panel">
+        <div class="panel-head"><div class="panel-tabs"><button class="panel-tab selected" data-panel="output">OUTPUT</button><button class="panel-tab" data-panel="terminal">TERMINAL</button><button class="panel-tab" data-panel="problems">PROBLEMS</button></div><button id="clearOutput">Clear</button></div>
+        <pre id="output" class="panel-content">RXP Code Studio ready. Create or open a file to begin.</pre>
+        <div id="terminal" class="panel-content hidden"><div class="terminal-line">Local server is running. Use the Run buttons to execute your project.</div></div>
+        <div id="problems" class="panel-content hidden">No problems reported.</div>
+      </section>
+      <footer class="statusbar"><span id="statusFile">No file selected</span><span id="statusLang">Plain Text</span><span>UTF-8</span><span>RXP Code Studio 1.0</span></footer>
+    </section>
+    <section class="preview-pane">
+      <div class="preview-head"><span>LIVE PREVIEW</span><div><button id="refreshPreview">⟳ Refresh</button><button id="hidePreview">×</button></div></div>
+      <iframe id="preview" title="Live preview" sandbox="allow-scripts allow-forms allow-modals"></iframe>
+    </section>
+  </main>
+</div>
+<div id="modal" class="modal hidden"><div class="dialog"><h3 id="modalTitle">Create file</h3><p id="modalHint">Enter a name for the new item.</p><input id="modalInput" autocomplete="off" placeholder="example.html"><div class="dialog-actions"><button id="cancelModal">Cancel</button><button id="confirmModal" class="primary">Create</button></div></div></div>
+<script src="https://cdn.jsdelivr.net/npm/monaco-editor@0.54.0/min/vs/loader.js"></script>
+<script src="/js/editor.js"></script><script src="/js/app.js"></script>
+</body></html>
